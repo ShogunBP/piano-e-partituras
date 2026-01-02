@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+
+    /* Card colors */
+    --card: 210 40% 98%;
+    --card-foreground: 0 0% 4%;
+
+    /* Popover colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    /* Primary - Blue metallic */
+    --primary: 210 100% 31%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 211 100% 50%;
+
+    /* Secondary - Light blue */
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 0 0% 4%;
+
+    /* Muted colors */
+    --muted: 210 40% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Accent - Bright blue */
+    --accent: 211 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Blue tones replacing gold */
+    --blue: 210 100% 31%;
+    --blue-dark: 211 100% 20%;
+    --blue-light: 210 40% 96%;
+    --blue-bright: 211 100% 50%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 210 20% 93%;
+    --input: 210 20% 93%;
+    --ring: 211 100% 50%;
+
+    /* Border radius */
+    --radius: 1rem;
+
+    /* Transitions and shadows */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-elegant: 0 4px 20px -4px hsl(210 100% 31% / 0.15);
+    --shadow-blue: 0 8px 30px -8px hsl(211 100% 50% / 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 79, 158, 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+  }
+
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md;
+    background: linear-gradient(
+      135deg,
+      hsla(var(--primary), 0.85),
+      hsla(var(--blue-bright), 0.85)
+    );
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-button {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--blue-bright)));
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-button:hover {
+    box-shadow: 0 6px 30px hsl(var(--primary) / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .button-3d {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--blue-bright)));
+    color: white;
+    font-weight: 700;
+    box-shadow: 
+      0 4px 0 hsl(var(--blue-dark)),
+      0 8px 20px hsl(var(--primary) / 0.4);
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .button-3d:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 6px 0 hsl(var(--blue-dark)),
+      0 12px 30px hsl(var(--primary) / 0.5);
+  }
+
+  .button-3d:active {
+    transform: translateY(2px);
+    box-shadow: 
+      0 2px 0 hsl(var(--blue-dark)),
+      0 4px 10px hsl(var(--primary) / 0.3);
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .carousel-line {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+  }
+
+  .carousel-line-1 {
+    animation: scroll-left 30s linear infinite;
+  }
+
+  .carousel-line-2 {
+    animation: scroll-left 35s linear infinite reverse;
+  }
+
+  .carousel-line-3 {
+    animation: scroll-left 40s linear infinite;
+  }
+
+  .carousel-container {
+    overflow: hidden;
+    width: 100%;
+  }
+}
