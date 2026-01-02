@@ -47,3 +47,7 @@ coverage
 # Misc
 *.tsbuildinfo
 .cache
+
+# Arquivos temporários de setup
+setup-git.ps1
+COMANDOS_GIT.md
